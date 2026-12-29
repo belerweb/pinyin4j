@@ -481,6 +481,39 @@ public class PinyinHelperTest extends TestCase {
     }
   }
 
+  public void testThirdToneMarksUseCarons() throws BadHanyuPinyinOutputFormatCombination {
+    HanyuPinyinOutputFormat format = new HanyuPinyinOutputFormat();
+    format.setVCharType(HanyuPinyinVCharType.WITH_U_UNICODE);
+    format.setToneType(HanyuPinyinToneType.WITH_TONE_MARK);
+
+    // Use Unicode escapes to distinguish carons (ǎ) from similar-looking breves (ă).
+    assertEquals("l\u01CEo", PinyinHelper.toHanyuPinyinStringArray('老', format)[0]);
+    assertEquals("h\u011Bn", PinyinHelper.toHanyuPinyinStringArray('很', format)[0]);
+    assertEquals("l\u01D0", PinyinHelper.toHanyuPinyinStringArray('李', format)[0]);
+    assertEquals("k\u01D2u", PinyinHelper.toHanyuPinyinStringArray('口', format)[0]);
+    assertEquals("w\u01D4", PinyinHelper.toHanyuPinyinStringArray('五', format)[0]);
+    assertEquals("l\u01DA", PinyinHelper.toHanyuPinyinStringArray('吕', format)[0]);
+
+    format.setCaseType(HanyuPinyinCaseType.UPPERCASE);
+    assertEquals("L\u01CDO", PinyinHelper.toHanyuPinyinStringArray('老', format)[0]);
+  }
+
+  public void testOtherHanyuToneFormats() throws BadHanyuPinyinOutputFormatCombination {
+    HanyuPinyinOutputFormat format = new HanyuPinyinOutputFormat();
+    format.setVCharType(HanyuPinyinVCharType.WITH_U_UNICODE);
+    format.setToneType(HanyuPinyinToneType.WITH_TONE_MARK);
+
+    assertEquals("mā", PinyinHelper.toHanyuPinyinStringArray('妈', format)[0]);
+    assertEquals("bái", PinyinHelper.toHanyuPinyinStringArray('白', format)[0]);
+    assertEquals("mà", PinyinHelper.toHanyuPinyinStringArray('骂', format)[0]);
+    assertEquals("bo", PinyinHelper.toHanyuPinyinStringArray('啵', format)[0]);
+
+    format.setToneType(HanyuPinyinToneType.WITH_TONE_NUMBER);
+    assertEquals("lao3", PinyinHelper.toHanyuPinyinStringArray('老', format)[0]);
+    format.setToneType(HanyuPinyinToneType.WITHOUT_TONE);
+    assertEquals("lao", PinyinHelper.toHanyuPinyinStringArray('老', format)[0]);
+  }
+
   /**
    * test for combination of output formats
    */
